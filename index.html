@@ -52,10 +52,12 @@ nav a {
   font-size: 14px;
 }
 
-.hero {
-  padding: 85px 15px;
-  text-align: center;
-  background: linear-gradient(135deg,#17130d,#080808,#292016);
+  .hero-banner {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 10px;
+  margin: 0 auto 20px;
+  display: block;
 }
 
 .hero h2 {
@@ -101,12 +103,14 @@ section {
   border: 1px solid #765d32;
   padding: 22px 10px;
   border-radius: 8px;
-}
-
-.product .bottle {
-  font-size: 42px;
-  margin-bottom: 15px;
-}
+  }
+  .product .bottle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+  }
 
 .product h3 {
   color: #d4af67;
@@ -140,6 +144,37 @@ footer {
   color: #d4af67;
   line-height: 2;
 }
+  .btn-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.wa-btn {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #25D366;
+  color: #000;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+}
+
+.ig-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #E1306C;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  }
 </style>
 </head>
 
@@ -157,6 +192,7 @@ footer {
 </nav>
 
 <div class="hero" id="home">
+  <img src="KAYNETIC Blue Sage Luxury Perfume Banner.png" alt="Kaynetic Blue Sage Banner" class="hero-banner">
   <h2>Discover Your Signature Scent</h2>
   <p>Experience Luxury. Experience Elegance.</p>
   <p>Premium Fragrances For Every Moment.</p>
@@ -169,10 +205,11 @@ footer {
   <div class="products">
 
     <div class="product">
-      <div class="bottle">♜</div>
+      <div class="bottle"><img src="Kaynetic Blue Sage Perfume Still Life.png" alt="Blue Sage"></div>
       <h3>Blue Sage</h3>
       <p>Fresh & Elegant Fragrance</p>
       <div class="price">₹599</div>
+      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
     </div>
 
     <div class="product">
@@ -180,6 +217,7 @@ footer {
       <h3>Arabian Oud</h3>
       <p>Rich & Royal Fragrance</p>
       <div class="price">₹650</div>
+      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
     </div>
 
     <div class="product">
@@ -187,6 +225,7 @@ footer {
       <h3>Black Musk</h3>
       <p>Bold & Powerful Fragrance</p>
       <div class="price">₹699</div>
+      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
     </div>
 
     <div class="product">
@@ -194,6 +233,7 @@ footer {
       <h3>Parisiyan Bloom</h3>
       <p>Beautiful Floral Fragrance</p>
       <div class="price">₹550</div>
+      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
     </div>
 
     <div class="product">
@@ -201,11 +241,15 @@ footer {
       <h3>Sweet Soul</h3>
       <p>Sweet & Charming Fragrance</p>
       <div class="price">₹599</div>
+      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
     </div>
 
   </div>
 </section>
-
+<section class="section">
+  <h2 class="section-title">BLUE SAGE NOTES</h2>
+  <img src="Blue Sage Fragrance Notes Poster.png" alt="Blue Sage Fragrance Notes" style="width:100%; max-width:720px; border-radius:10px; display:block; margin:0 auto;">
+</section>
 <section class="about" id="about">
   <h2 class="section-title">ABOUT KAYNETIC</h2>
   <p>
@@ -215,6 +259,10 @@ footer {
     premium fragrance collection.
   </p>
   <p>Tha scent of velocity.</p>
+  <div class="btn-row">
+  <a class="ig-btn" target="_blank" rel="noopener" href="https://www.instagram.com/kaynetic_perfume/">Instagram</a>
+  <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20please%20share%20catalog%20and%20offers.">Chat on WhatsApp</a>
+  </div>
 </section>
 
 <footer>
