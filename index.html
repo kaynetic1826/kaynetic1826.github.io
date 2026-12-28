@@ -1,15 +1,227 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAYNETIC PERFUME</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAYNETIC PERFUME</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  font-family: Georgia, serif;
+}
+
+header {
+  background: #111;
+  padding: 22px 15px;
+  text-align: center;
+  border-bottom: 1px solid #b89552;
+}
+
+header h1 {
+  color: #d4af67;
+  font-size: 29px;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #ddd;
+  font-size: 13px;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+nav {
+  padding: 15px;
+  text-align: center;
+  background: #171717;
+}
+
+nav a {
+  color: #d4af67;
+  text-decoration: none;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 85px 15px;
+  text-align: center;
+  background: linear-gradient(135deg,#17130d,#080808,#292016);
+}
+
+.hero h2 {
+  color: #d4af67;
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #eee;
+  line-height: 1.8;
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 28px;
+  background: #c5a15c;
+  color: #111;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+section {
+  padding: 45px 15px;
+  text-align: center;
+}
+
+.section-title {
+  color: #d4af67;
+  font-size: 27px;
+  margin-bottom: 28px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.product {
+  background: #171717;
+  border: 1px solid #765d32;
+  padding: 22px 10px;
+  border-radius: 8px;
+}
+
+.product .bottle {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.product h3 {
+  color: #d4af67;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.product p {
+  color: #ccc;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: #fff;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.about {
+  background: #151515;
+  line-height: 1.9;
+  color: #ddd;
+}
+
+footer {
+  padding: 30px 10px;
+  text-align: center;
+  background: #050505;
+  border-top: 1px solid #8b713e;
+  color: #d4af67;
+  line-height: 2;
+}
+</style>
 </head>
-<body style="background:#080808;color:#d4af37;text-align:center;font-family:Georgia;padding:50px 10px;">
+
+<body>
+
+<header>
   <h1>KAYNETIC</h1>
-  <h2>PERFUME</h2>
   <p>Tha scent of velocity</p>
-  <h3>Welcome to our perfume store</h3>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#products">Perfumes</a>
+  <a href="#about">About</a>
+</nav>
+
+<div class="hero" id="home">
+  <h2>Discover Your Signature Scent</h2>
+  <p>Experience Luxury. Experience Elegance.</p>
+  <p>Premium Fragrances For Every Moment.</p>
+  <a href="#products">EXPLORE COLLECTION</a>
+</div>
+
+<section id="products">
+  <h2 class="section-title">OUR COLLECTION</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <div class="bottle">♜</div>
+      <h3>Blue Sage</h3>
+      <p>Fresh & Elegant Fragrance</p>
+      <div class="price">₹599</div>
+    </div>
+
+    <div class="product">
+      <div class="bottle">♜</div>
+      <h3>Arabian Oud</h3>
+      <p>Rich & Royal Fragrance</p>
+      <div class="price">₹650</div>
+    </div>
+
+    <div class="product">
+      <div class="bottle">♜</div>
+      <h3>Black Musk</h3>
+      <p>Bold & Powerful Fragrance</p>
+      <div class="price">₹699</div>
+    </div>
+
+    <div class="product">
+      <div class="bottle">♜</div>
+      <h3>Parisiyan Bloom</h3>
+      <p>Beautiful Floral Fragrance</p>
+      <div class="price">₹550</div>
+    </div>
+
+    <div class="product">
+      <div class="bottle">♜</div>
+      <h3>Sweet Soul</h3>
+      <p>Sweet & Charming Fragrance</p>
+      <div class="price">₹599</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">ABOUT KAYNETIC</h2>
+  <p>
+    Welcome to Kaynetic Perfume.
+    We believe every fragrance tells a story.
+    Discover your personality through our
+    premium fragrance collection.
+  </p>
+  <p>Tha scent of velocity.</p>
+</section>
+
+<footer>
+  <h2>KAYNETIC PERFUME</h2>
+  <p>Tha scent of velocity</p>
+  <p>© 2026 Kaynetic Perfume. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
-
