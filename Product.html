@@ -62,7 +62,7 @@
         badge: "Fresh & Aromatic",
         name: "Blue Sage",
         tagline: "Fresh & Elegant Fragrance",
-        price: "₹599",
+        price: "Rs599",
         about: "Clean, crisp ane modern daily fragrance je office, college ane daytime outing mate best chhe. Starting ma fresh citrus-herbal feel aape chhe ane pachhi smooth woody base par settle thay chhe.",
         notes: [
           "Top Notes: Fresh Sage, Bergamot / Citrus",
@@ -71,15 +71,17 @@
           "Best For: Daily wear, summer, office & gifting"
         ],
         images: [
-          "Kaynetic Blue Sage Perfume Still Life.png",
-          "Blue Sage Fragrance Notes Poster.png"
-        ]
+  "Kaynetic Blue Sage Perfume Still Life.png",
+  "Blue Sage Fragrance Notes Poster.png",
+  "KAYNETIC Blue Sage Luxury Perfume.png",
+  "KAYNETIC Blue Sage Perfume Story.png"
+]
       },
       "arabian-oud": {
         badge: "Woody & Royal",
         name: "Arabian Oud",
         tagline: "Rich & Royal Fragrance",
-        price: "₹650",
+        price: "Rs650",
         about: "Deep, warm ane luxurious oud blend je evening events, weddings ane festive wear mate khas banavelu chhe. Long-lasting trail sathe royal signature chhap chhode chhe.",
         notes: [
           "Top Notes: Spiced Saffron, Warm Resin",
@@ -93,7 +95,7 @@
         badge: "Bold & Intense",
         name: "Black Musk",
         tagline: "Bold & Powerful Fragrance",
-        price: "₹699",
+        price: "Rs699",
         about: "Confident ane strong character valu scent je dark musk ane subtle spices no balance aape chhe. Je loko ne heavy, memorable projection game chhe tena mate ideal.",
         notes: [
           "Top Notes: Black Pepper, Dark Citrus",
@@ -107,7 +109,7 @@
         badge: "Floral & Chic",
         name: "Parisiyan Bloom",
         tagline: "Beautiful Floral Fragrance",
-        price: "₹550",
+        price: "Rs550",
         about: "Soft, graceful ane feminine floral composition je fresh petals ane velvety warmth sathe balance thay chhe. Rozinda ke special brunch—banne mate elegant lage chhe.",
         notes: [
           "Top Notes: Pear / Dewy Petals",
@@ -121,7 +123,7 @@
         badge: "Warm & Gourmand",
         name: "Sweet Soul",
         tagline: "Sweet & Charming Fragrance",
-        price: "₹599",
+        price: "Rs599",
         about: "Cozy, inviting ane comforting sweet scent je over-sharp lagya vagar smooth warmth aape chhe. Casual hangouts ane relaxed evenings mate favorite bani shake chhe.",
         notes: [
           "Top Notes: Soft Berry / Sugar Accord",
@@ -141,7 +143,7 @@
     document.getElementById("badge").textContent = item.badge;
     document.getElementById("title").textContent = item.name;
     document.getElementById("tagline").textContent = item.tagline;
-    document.getElementById("price").textContent = item.price;
+    document.getElementById("price").innerHTML = item.price;
     document.getElementById("about").textContent = item.about;
     document.getElementById("waBtn").href =
       "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent("I want " + item.name + " (" + item.price + ")");
