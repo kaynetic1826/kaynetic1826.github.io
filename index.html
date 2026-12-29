@@ -13,57 +13,73 @@
   box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   background: #080808;
   color: #fff;
   font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 header {
   background: #111;
-  padding: 22px 15px;
+  padding: 24px 15px;
   text-align: center;
   border-bottom: 1px solid #b89552;
 }
 
 header h1 {
   color: #d4af67;
-  font-size: 29px;
+  font-size: clamp(24px, 4vw, 34px);
   letter-spacing: 3px;
 }
 
 header p {
   color: #ddd;
-  font-size: 13px;
   margin-top: 8px;
+  font-size: 13px;
   font-style: italic;
 }
 
 nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
   padding: 15px;
-  text-align: center;
   background: #171717;
 }
 
 nav a {
   color: #d4af67;
   text-decoration: none;
-  margin: 0 10px;
-  font-size: 14px;
+  font: 14px Arial;
 }
 
-  .hero-banner {
+.hero {
+  width: min(100% - 30px, 1100px);
+  margin: 30px auto;
+  text-align: center;
+}
+
+.hero-banner {
   width: 100%;
   max-width: 900px;
+  height: auto;
+  margin: auto auto 25px;
   border-radius: 10px;
-  margin: 0 auto 20px;
-  display: block;
 }
 
 .hero h2 {
   color: #d4af67;
-  font-size: 32px;
-  margin-bottom: 18px;
+  font-size: clamp(25px, 4vw, 38px);
+  margin-bottom: 15px;
 }
 
 .hero p {
@@ -71,110 +87,151 @@ nav a {
   line-height: 1.8;
 }
 
-.hero a {
+.primary-btn {
   display: inline-block;
-  margin-top: 25px;
-  padding: 13px 28px;
+  margin-top: 22px;
+  padding: 13px 25px;
   background: #c5a15c;
   color: #111;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 5px;
+  font: bold 13px Arial;
 }
 
 section {
-  padding: 45px 15px;
+  padding: 50px 18px;
   text-align: center;
+  scroll-margin-top: 15px;
 }
 
 .section-title {
   color: #d4af67;
-  font-size: 27px;
+  font-size: clamp(23px, 3vw, 30px);
   margin-bottom: 28px;
 }
 
 .products {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: min(100%, 1000px);
+  margin: auto;
 }
 
 .product {
+  min-width: 0;
   background: #171717;
   border: 1px solid #765d32;
-  padding: 22px 10px;
-  border-radius: 8px;
-  }
-  .product .bottle img {
+  border-radius: 9px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bottle {
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  max-height: 300px;
+  background: #101010;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  color: #d4af67;
+  font-size: 45px;
+}
+
+.bottle img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-  }
+  object-fit: contain;
+}
 
 .product h3 {
   color: #d4af67;
-  font-size: 17px;
-  margin-bottom: 10px;
+  font-size: 20px;
+  margin-bottom: 8px;
 }
 
 .product p {
-  color: #ccc;
-  font-size: 13px;
-  margin-bottom: 10px;
+  color: #c9c4ba;
+  font: 13px Arial;
+  line-height: 1.5;
+  margin-bottom: 12px;
 }
 
 .price {
-  color: #fff;
-  font-size: 19px;
-  font-weight: bold;
+  font: bold 20px Arial;
+  margin-bottom: 12px;
+}
+
+.wa-btn, .ig-btn {
+  display: inline-block;
+  padding: 11px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font: bold 12px Arial;
+  text-align: center;
+}
+
+.wa-btn {
+  background: #25d366;
+  color: #071b0d;
+}
+
+.ig-btn {
+  background: #e1306c;
+  color: white;
+}
+
+.notes-image {
+  width: min(100%, 720px);
+  height: auto;
+  margin: auto;
+  border-radius: 10px;
 }
 
 .about {
   background: #151515;
-  line-height: 1.9;
   color: #ddd;
+  line-height: 1.9;
+}
+
+.about p {
+  max-width: 650px;
+  margin: 0 auto 10px;
 }
 
 footer {
-  padding: 30px 10px;
+  padding: 30px 15px;
   text-align: center;
   background: #050505;
-  border-top: 1px solid #8b713e;
+  border-top: 1px solid #b89552;
   color: #d4af67;
   line-height: 2;
 }
-  .btn-row {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
 
-.wa-btn {
-  display: inline-block;
-  padding: 8px 12px;
-  background: #25D366;
-  color: #000;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 12px;
-  font-family: Arial, sans-serif;
-}
-
-.ig-btn {
-  display: inline-block;
-  padding: 8px 14px;
-  background: #E1306C;
-  color: #fff;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 12px;
-  font-family: Arial, sans-serif;
+@media (min-width: 760px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
+  section {
+    padding: 65px 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  nav { gap: 18px; }
+  .products {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+  .product { padding: 15px; }
+}
 </style>
 </head>
 
@@ -191,84 +248,102 @@ footer {
   <a href="#about">About</a>
 </nav>
 
+<main>
+
 <div class="hero" id="home">
-  <img src="KAYNETIC Parfum_ The Scent of Velocity-1.png" alt="Kaynetic Perfume Banner" class="...">
+  <img src="KAYNETIC Parfum_ The Scent of Velocity-1.png"
+  alt="Kaynetic Perfume Banner" class="hero-banner">
+
   <h2>Discover Your Signature Scent</h2>
   <p>Experience Luxury. Experience Elegance.</p>
   <p>Premium Fragrances For Every Moment.</p>
-  <a href="#products">EXPLORE COLLECTION</a>
+
+  <a class="primary-btn" href="#products">
+    EXPLORE COLLECTION
+  </a>
 </div>
 
 <section id="products">
-  <h2 class="section-title">OUR COLLECTION</h2>
+<h2 class="section-title">OUR COLLECTION</h2>
 
-  <div class="products">
+<div class="products">
 
-    <div class="product">
-      <div class="bottle"><img src="Kaynetic Blue Sage Perfume Still Life.png" alt="Blue Sage"></div>
-      <h3>Blue Sage</h3>
-      <p>Fresh & Elegant Fragrance</p>
-      <div class="price">₹599</div>
-      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
-    </div>
-
-    <div class="product">
-      <div class="bottle">♜</div>
-      <h3>Arabian Oud</h3>
-      <p>Rich & Royal Fragrance</p>
-      <div class="price">₹650</div>
-      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
-    </div>
-
-    <div class="product">
-      <div class="bottle">♜</div>
-      <h3>Black Musk</h3>
-      <p>Bold & Powerful Fragrance</p>
-      <div class="price">₹699</div>
-      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
-    </div>
-
-    <div class="product">
-      <div class="bottle">♜</div>
-      <h3>Parisiyan Bloom</h3>
-      <p>Beautiful Floral Fragrance</p>
-      <div class="price">₹550</div>
-      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
-    </div>
-
-    <div class="product">
-      <div class="bottle">♜</div>
-      <h3>Sweet Soul</h3>
-      <p>Sweet & Charming Fragrance</p>
-      <div class="price">₹599</div>
-      <div class="btn-row"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20I%20want%20to%20order%20Blue%20Sage%20(%E2%82%B9599).">Order on WhatsApp</a></div>
-    </div>
-
+<div class="product">
+  <div class="bottle">
+    <img src="Kaynetic Blue Sage Perfume Still Life.png" alt="Blue Sage">
   </div>
+  <h3>Blue Sage</h3>
+  <p>Fresh & Elegant Fragrance</p>
+  <div class="price">₹599</div>
+  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Blue%20Sage">
+  Order on WhatsApp</a>
+</div>
+
+<div class="product">
+  <div class="bottle">♜</div>
+  <h3>Arabian Oud</h3>
+  <p>Rich & Royal Fragrance</p>
+  <div class="price">₹650</div>
+  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Arabian%20Oud">
+  Order on WhatsApp</a>
+</div>
+
+<div class="product">
+  <div class="bottle">♜</div>
+  <h3>Black Musk</h3>
+  <p>Bold & Powerful Fragrance</p>
+  <div class="price">₹699</div>
+  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Black%20Musk">
+  Order on WhatsApp</a>
+</div>
+
+<div class="product">
+  <div class="bottle">♜</div>
+  <h3>Parisiyan Bloom</h3>
+  <p>Beautiful Floral Fragrance</p>
+  <div class="price">₹550</div>
+  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Parisiyan%20Bloom">
+  Order on WhatsApp</a>
+</div>
+
+<div class="product">
+  <div class="bottle">♜</div>
+  <h3>Sweet Soul</h3>
+  <p>Sweet & Charming Fragrance</p>
+  <div class="price">₹599</div>
+  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Sweet%20Soul">
+  Order on WhatsApp</a>
+</div>
+
+</div>
 </section>
-<section class="section">
-  <h2 class="section-title">BLUE SAGE NOTES</h2>
-  <img src="Blue Sage Fragrance Notes Poster.png" alt="Blue Sage Fragrance Notes" style="width:100%; max-width:720px; border-radius:10px; display:block; margin:0 auto;">
+
+<section id="notes">
+<h2 class="section-title">BLUE SAGE NOTES</h2>
+<img src="Blue Sage Fragrance Notes Poster.png"
+alt="Blue Sage Fragrance Notes" class="notes-image">
 </section>
+
 <section class="about" id="about">
-  <h2 class="section-title">ABOUT KAYNETIC</h2>
-  <p>
-    Welcome to Kaynetic Perfume.
-    We believe every fragrance tells a story.
-    Discover your personality through our
-    premium fragrance collection.
-  </p>
-  <p>Tha scent of velocity.</p>
-  <div class="btn-row">
-  <a class="ig-btn" target="_blank" rel="noopener" href="https://www.instagram.com/kaynetic_perfume/">Instagram</a>
-  <a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918141963532?text=Hello%20Kaynetic%2C%20please%20share%20catalog%20and%20offers.">Chat on WhatsApp</a>
-  </div>
+<h2 class="section-title">ABOUT KAYNETIC</h2>
+
+<p>
+Welcome to Kaynetic Perfume.
+We believe every fragrance tells a story.
+Discover your personality through our
+premium fragrance collection.
+</p>
+
+<p>Tha scent of velocity.</p>
+
 </section>
+
+</main>
 
 <footer>
-  <h2>KAYNETIC PERFUME</h2>
-  <p>Tha scent of velocity</p>
-  <p>© 2026 Kaynetic Perfume. All Rights Reserved.</p>
+<h2>KAYNETIC PERFUME</h2>
+<p>Tha scent of velocity</p>
+<p>© 2026 Kaynetic Perfume. All Rights Reserved.</p>
 </footer>
 
 </body>
