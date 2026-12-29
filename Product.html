@@ -310,7 +310,10 @@ Address: ${addr}`;
     window.open(`https://wa.me/${CART_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }
 
-  renderCartBadge();
+  function addProductPageToCart() {
+  const numPrice = Number(String(item.price).replace(/[^0-9]/g, "")) || 0;
+  addToCart(key, item.name, numPrice);
+};
 </script>
 </body>
 </html>
