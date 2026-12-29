@@ -305,11 +305,12 @@ Address: ${addr}`;
 
     window.open(`https://wa.me/${CART_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }
-
-  function addProductPageToCart() {
+  
+const addCartBtn = document.getElementById("addCartBtn");
+addCartBtn.textContent = `Add ${item.name} to Cart`;
+addCartBtn.onclick = () => {
   const numPrice = Number(String(item.price).replace(/[^0-9]/g, "")) || 0;
   addToCart(key, item.name, numPrice);
 };
-</script>
 </body>
 </html>
