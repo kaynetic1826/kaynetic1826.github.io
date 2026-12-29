@@ -188,5 +188,124 @@
       mediaBox.innerHTML = `<div class="no-img">${item.name}<br><small style="color:#b8beca;font-weight:400;margin-top:6px;">Photo uploading soon</small></div>`;
     }
   </script>
+  <style>
+  #cartBtn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#d4af37;color:#000;border:0;padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  #cartModal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.7);align-items:flex-end;justify-content:center}
+  #cartBox{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#14171f;color:#f5f5f7;border-radius:16px 16px 0 0;padding:18px;box-sizing:border-box;border:1px solid #2c3240}
+  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #242936}
+  .qty-btn{background:#232836;color:#fff;border:0;width:26px;height:26px;border-radius:6px;cursor:pointer;font-weight:700}
+  .cart-inp{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #303747;background:#0d1016;color:#fff}
+  .wa-send{width:100%;margin-top:12px;background:#25D366;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
+  .add-cart-btn{margin-top:8px;background:#d4af37;color:#000;border:0;padding:9px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+</style>
+
+<button id="cartBtn" type="button" onclick="openCart()">Cart (0)</button>
+
+<div id="cartModal" onclick="if(event.target===this)closeCart()">
+  <div id="cartBox">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">Your Cart</h3>
+      <button type="button" onclick="closeCart()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <div id="cartItems" style="margin-top:10px;"></div>
+    <div id="cartTotal" style="font-size:18px;font-weight:800;color:#d4af37;margin-top:12px;">Total: ₹0</div>
+
+    <input id="custName" class="cart-inp" type="text" placeholder="Full Name" />
+    <input id="custPhone" class="cart-inp" type="tel" placeholder="Mobile Number" />
+    <textarea id="custAddr" class="cart-inp" rows="3" placeholder="House/Flat, Street, Area, City, Pincode"></textarea>
+
+    <button type="button" class="wa-send" onclick="sendCartWhatsApp()">Send Order on WhatsApp</button>
+  </div>
+</div>
+
+<script>
+  const CART_WA = "9181419635327";
+  const CART_KEY = "kaynetic_cart_v1";
+
+  function getCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch{ return []; } }
+  function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); renderCartBadge(); }
+
+  function addToCart(id, name, price){
+    const cart = getCart();
+    const found = cart.find(x => x.id === id);
+    if(found) found.qty += 1;
+    else cart.push({ id, name, price: Number(price), qty: 1 });
+    saveCart(cart);
+    openCart();
+  }
+
+  function changeQty(id, delta){
+    let cart = getCart().map(x => x.id === id ? {...x, qty: x.qty + delta} : x).filter(x => x.qty > 0);
+    saveCart(cart);
+    renderCartItems();
+  }
+
+  function renderCartBadge(){
+    const totalQty = getCart().reduce((s, x) => s + x.qty, 0);
+    const btn = document.getElementById("cartBtn");
+    if(btn) btn.textContent = `Cart (${totalQty})`;
+  }
+
+  function renderCartItems(){
+    const cart = getCart();
+    const box = document.getElementById("cartItems");
+    if(!cart.length){
+      box.innerHTML = "<p style='color:#9aa3b2;'>Cart khali chhe. Koi perfume add karo.</p>";
+      document.getElementById("cartTotal").textContent = "Total: ₹0";
+      return;
+    }
+    let total = 0;
+    box.innerHTML = cart.map(x => {
+      const sub = x.price * x.qty;
+      total += sub;
+      return `
+        <div class="cart-row">
+          <div>
+            <strong>${x.name}</strong><br>
+            <small style="color:#b8beca;">₹${x.price} × ${x.qty} = ₹${sub}</small>
+          </div>
+          <div>
+            <button class="qty-btn" onclick="changeQty('${x.id}', -1)">-</button>
+            <span style="margin:0 8px;">${x.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${x.id}', 1)">+</button>
+          </div>
+        </div>`;
+    }).join("");
+    document.getElementById("cartTotal").textContent = `Total: ₹${total}`;
+  }
+
+  function openCart(){ renderCartItems(); document.getElementById("cartModal").style.display = "flex"; }
+  function closeCart(){ document.getElementById("cartModal").style.display = "none"; }
+
+  function sendCartWhatsApp(){
+    const cart = getCart();
+    if(!cart.length){ alert("Pela cart ma item add karo."); return; }
+    const name = document.getElementById("custName").value.trim();
+    const phone = document.getElementById("custPhone").value.trim();
+    const addr = document.getElementById("custAddr").value.trim();
+    if(!name || !addr){ alert("Naam ane address lakho."); return; }
+
+    let total = 0;
+    const lines = cart.map((x, i) => {
+      const sub = x.price * x.qty;
+      total += sub;
+      return `${i+1}. ${x.name} x${x.qty} - ₹${sub}`;
+    });
+
+    const msg =
+`New Order - Kaynetic Parfum
+Items:
+${lines.join("\n")}
+
+Total: ₹${total}
+Name: ${name}
+Phone: ${phone || "-"}
+Address: ${addr}`;
+
+    window.open(`https://wa.me/${CART_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  }
+
+  renderCartBadge();
+</script>
 </body>
 </html>
