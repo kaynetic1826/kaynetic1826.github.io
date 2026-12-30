@@ -1,356 +1,84 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAYNETIC PERFUME</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAYNETIC PERFUME | Tha scent of velocity</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: #080808;
-  color: #fff;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-header {
-  background: #111;
-  padding: 24px 15px;
-  text-align: center;
-  border-bottom: 1px solid #b89552;
-}
-
-header h1 {
-  color: #d4af67;
-  font-size: clamp(24px, 4vw, 34px);
-  letter-spacing: 3px;
-}
-
-header p {
-  color: #ddd;
-  margin-top: 8px;
-  font-size: 13px;
-  font-style: italic;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  padding: 15px;
-  background: #171717;
-}
-
-nav a {
-  color: #d4af67;
-  text-decoration: none;
-  font: 14px Arial;
-}
-
-.hero {
-  width: min(100% - 30px, 1100px);
-  margin: 30px auto;
-  text-align: center;
-}
-
-.hero-banner {
-  width: 100%;
-  max-width: 900px;
-  height: auto;
-  margin: auto auto 25px;
-  border-radius: 10px;
-}
-
-.hero h2 {
-  color: #d4af67;
-  font-size: clamp(25px, 4vw, 38px);
-  margin-bottom: 15px;
-}
-
-.hero p {
-  color: #eee;
-  line-height: 1.8;
-}
-
-.primary-btn {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 13px 25px;
-  background: #c5a15c;
-  color: #111;
-  text-decoration: none;
-  border-radius: 5px;
-  font: bold 13px Arial;
-}
-
-section {
-  padding: 50px 18px;
-  text-align: center;
-  scroll-margin-top: 15px;
-}
-
-.section-title {
-  color: #d4af67;
-  font-size: clamp(23px, 3vw, 30px);
-  margin-bottom: 28px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  width: min(100%, 1000px);
-  margin: auto;
-}
-
-.product {
-  min-width: 0;
-  background: #171717;
-  border: 1px solid #765d32;
-  border-radius: 9px;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.bottle {
-  width: 100%;
-  aspect-ratio: 4 / 4.2;
-  max-height: 300px;
-  background: #101010;
-  border-radius: 6px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 15px;
-  color: #d4af67;
-  font-size: 45px;
-}
-
-.bottle img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.product h3 {
-  color: #d4af67;
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.product p {
-  color: #c9c4ba;
-  font: 13px Arial;
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.price {
-  font: bold 20px Arial;
-  margin-bottom: 12px;
-}
-
-.wa-btn, .ig-btn {
-  display: inline-block;
-  padding: 11px 14px;
-  border-radius: 6px;
-  text-decoration: none;
-  font: bold 12px Arial;
-  text-align: center;
-}
-
-.wa-btn {
-  background: #25d366;
-  color: #071b0d;
-}
-
-.ig-btn {
-  background: #e1306c;
-  color: white;
-}
-
-.notes-image {
-  width: min(100%, 720px);
-  height: auto;
-  margin: auto;
-  border-radius: 10px;
-}
-
-.about {
-  background: #151515;
-  color: #ddd;
-  line-height: 1.9;
-}
-
-.about p {
-  max-width: 650px;
-  margin: 0 auto 10px;
-}
-
-footer {
-  padding: 30px 15px;
-  text-align: center;
-  background: #050505;
-  border-top: 1px solid #b89552;
-  color: #d4af67;
-  line-height: 2;
-}
-
-@media (min-width: 760px) {
-  .products {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-  }
-  section {
-    padding: 65px 28px;
-  }
-}
-
-@media (max-width: 420px) {
-  nav { gap: 18px; }
-  .products {
-    grid-template-columns: 1fr;
-    max-width: 360px;
-  }
-  .product { padding: 15px; }
-}
+:root{--gold:#d4af67;--bg:#080808;--panel:#171717;--muted:#c9c4ba}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Georgia,serif}
+a{color:inherit}header{padding:22px 15px;text-align:center;background:#111;border-bottom:1px solid #765d32}
+header h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:clamp(25px,5vw,38px)}header p{margin:7px 0 0;color:#ddd;font-style:italic}
+nav{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:14px;background:#171717;position:sticky;top:0;z-index:5}
+nav a{text-decoration:none;color:var(--gold);font:14px Arial,sans-serif}
+.hero{width:min(100% - 28px,1050px);margin:30px auto;text-align:center}
+.hero-banner{display:block;width:100%;max-width:900px;max-height:480px;object-fit:contain;margin:0 auto 24px;border-radius:10px}
+.hero h2{color:var(--gold);font-size:clamp(25px,4vw,40px);margin:15px 0}
+.hero p{line-height:1.7;color:#eee;margin:6px}
+.btn{display:inline-block;border:0;border-radius:7px;padding:12px 18px;text-decoration:none;font:bold 13px Arial,sans-serif;cursor:pointer}
+.gold{background:var(--gold);color:#111}.green{background:#25d366;color:#071b0d}
+section{padding:48px 18px;text-align:center;scroll-margin-top:65px}.section-title{color:var(--gold);font-size:clamp(23px,3vw,31px);margin:0 0 27px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,1000px);margin:auto}
+.product{min-width:0;background:var(--panel);border:1px solid #765d32;border-radius:10px;padding:14px;display:flex;flex-direction:column;align-items:center}
+.product-link{text-decoration:none;width:100%}.bottle{width:100%;aspect-ratio:4/4.2;max-height:300px;background:#101010;border-radius:7px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:13px;color:var(--gold);font:15px Arial;text-align:center}
+.bottle img{width:100%;height:100%;object-fit:contain}.product h3{color:var(--gold);font-size:20px;margin:4px 0 8px}.product p{color:var(--muted);font:13px Arial;line-height:1.5;margin:0 0 10px}.price{font:bold 20px Arial;margin:0 0 13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:auto}.actions .btn{font-size:12px;padding:11px 12px}
+.about{background:#151515;color:#ddd;line-height:1.9}.about p{max-width:650px;margin:0 auto 10px}
+footer{padding:28px 15px;text-align:center;background:#050505;border-top:1px solid #b89552;color:var(--gold);line-height:1.8}
+#cartBtn{position:fixed;right:15px;bottom:15px;z-index:20;background:var(--gold);color:#111;border:0;padding:13px 17px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 5px 20px #0009}
+#cartModal{display:none;position:fixed;inset:0;z-index:30;background:#000b;align-items:flex-end;justify-content:center}
+#cartBox{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#14171f;color:#f5f5f7;border:1px solid #4a402b;border-radius:16px 16px 0 0;padding:18px}
+.cart-head{display:flex;justify-content:space-between;align-items:center}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303442}
+.qty-btn{background:#303442;color:white;border:0;width:30px;height:30px;border-radius:6px;font-weight:bold;cursor:pointer}.cart-inp{width:100%;margin-top:9px;padding:12px;border-radius:8px;border:1px solid #444;background:#0d1016;color:#fff;font:14px Arial}
+#cartTotal{font-size:19px;font-weight:800;color:var(--gold);margin-top:14px}.wa-send{width:100%;margin-top:13px;background:#25d366;color:#071b0d;border:0;padding:13px;border-radius:9px;font-weight:800;cursor:pointer}
+.small{font:12px Arial;color:#aaa;line-height:1.5}
+@media(min-width:760px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}section{padding:62px 28px}}
+@media(max-width:480px){.products{grid-template-columns:1fr;max-width:370px}nav{gap:16px}.actions{width:100%}.actions .btn{flex:1}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>KAYNETIC</h1>
-  <p>Tha scent of velocity</p>
-</header>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#products">Perfumes</a>
-  <a href="#about">About</a>
-</nav>
-
+<header><h1>KAYNETIC</h1><p>Tha scent of velocity</p></header>
+<nav><a href="#home">Home</a><a href="#products">Perfumes</a><a href="#about">About</a></nav>
 <main>
-
 <div class="hero" id="home">
-  <img src="KAYNETIC Parfum_ The Scent of Velocity-1.png"
-  alt="Kaynetic Perfume Banner" class="hero-banner">
-
-  <h2>Discover Your Signature Scent</h2>
-  <p>Experience Luxury. Experience Elegance.</p>
-  <p>Premium Fragrances For Every Moment.</p>
-
-  <a class="primary-btn" href="#products">
-    EXPLORE COLLECTION
-  </a>
+<img class="hero-banner" src="KAYNETIC Parfum_ The Scent of Velocity-1.png" alt="KAYNETIC PERFUME banner" onerror="this.style.display='none'">
+<h2>Discover Your Signature Scent</h2><p>Experience Luxury. Experience Elegance.</p><p>Premium Fragrances For Every Moment.</p>
+<a class="btn gold" href="#products">EXPLORE COLLECTION</a>
 </div>
-
-<section id="products">
-<h2 class="section-title">OUR COLLECTION</h2>
-
-<div class="products">
-
-<div class="product">
-  <div class="product">
-  <a href="Product.html?p=blue-sage" style="text-decoration:none; color:inherit;">
-  <div class="bottle">
-    <img src="Kaynetic Blue Sage Perfume Still Life.png" alt="Blue Sage">
-  </div>
-  <h3>Blue Sage</h3>
-  <p>Fresh & Elegant Fragrance</p>
-  <div class="price">₹599</div>
-  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Blue%20Sage">
-  Order on WhatsApp</a>
-</div>
-
-<div class="product">
-  <a href="Product.html?p=arabian-oud" style="text-decoration:none; color:inherit;">
-  <div class="bottle">♜</div>
-  <h3>Arabian Oud</h3>
-  <p>Rich & Royal Fragrance</p>
-  <div class="price">₹650</div>
-  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Arabian%20Oud">
-  Order on WhatsApp</a>
-</div>
-
-<div class="product">
-  <a href="Product.html?p=black-musk" style="text-decoration:none; color:inherit;">
-  <div class="bottle">♜</div>
-  <h3>Black Musk</h3>
-  <p>Bold & Powerful Fragrance</p>
-  <div class="price">₹699</div>
-  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Black%20Musk">
-  Order on WhatsApp</a>
-</div>
-
-<div class="product">
-  <a href="Product.html?p=parisiyan-bloom" style="text-decoration:none; color:inherit;">
-  <div class="bottle">♜</div>
-  <h3>Parisiyan Bloom</h3>
-  <p>Beautiful Floral Fragrance</p>
-  <div class="price">₹550</div>
-  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Parisiyan%20Bloom">
-  Order on WhatsApp</a>
-</div>
-
-<div class="product">
-  <a href="Product.html?p=sweet-soul" style="text-decoration:none; color:inherit;">
-  <div class="bottle">♜</div>
-  <h3>Sweet Soul</h3>
-  <p>Sweet & Charming Fragrance</p>
-  <div class="price">₹599</div>
-  <a class="wa-btn" href="https://wa.me/918141963532?text=I%20want%20Sweet%20Soul">
-  Order on WhatsApp</a>
-</div>
-
-</div>
-</section>
-
-<section id="notes">
-<h2 class="section-title">BLUE SAGE NOTES</h2>
-<img src="Blue Sage Fragrance Notes Poster.png"
-alt="Blue Sage Fragrance Notes" class="notes-image">
-</section>
-
-<section class="about" id="about">
-<h2 class="section-title">ABOUT KAYNETIC</h2>
-
-<p>
-Welcome to Kaynetic Perfume.
-We believe every fragrance tells a story.
-Discover your personality through our
-premium fragrance collection.
-</p>
-
-<p>Tha scent of velocity.</p>
-
-</section>
-
+<section id="products"><h2 class="section-title">OUR COLLECTION</h2><div class="products" id="productGrid"></div></section>
+<section id="about" class="about"><h2 class="section-title">ABOUT KAYNETIC</h2><p>Welcome to Kaynetic Perfume. We believe every fragrance tells a story. Discover your personality through our premium fragrance collection.</p><p>Tha scent of velocity.</p></section>
 </main>
-
-<footer>
-<h2>KAYNETIC PERFUME</h2>
-<p>Tha scent of velocity</p>
-<p>© 2026 Kaynetic Perfume. All Rights Reserved.</p>
-</footer>
-
-</body>
-</html>
+<footer><h2>KAYNETIC PERFUME</h2><p>Tha scent of velocity</p><p>© 2026 Kaynetic Perfume. All Rights Reserved.</p></footer>
+<button id="cartBtn" type="button" onclick="openCart()">Cart (0)</button>
+<div id="cartModal" onclick="if(event.target===this)closeCart()"><div id="cartBox">
+<div class="cart-head"><h2 style="margin:0;color:#d4af67">Your Cart</h2><button onclick="closeCart()" style="background:none;border:0;color:#fff;font-size:24px">×</button></div>
+<div id="cartItems"></div><div id="cartTotal">Total: ₹0</div>
+<input id="custName" class="cart-inp" placeholder="Full Name">
+<input id="custPhone" class="cart-inp" type="tel" placeholder="Mobile Number">
+<textarea id="custAddr" class="cart-inp" rows="3" placeholder="House/Flat, Street, Area, City, Pincode"></textarea>
+<p class="small">તમારી વિગતો ઓર્ડર મોકલવા માટે જ ઉપયોગમાં લેવાશે.</p>
+<button class="wa-send" onclick="sendCartWhatsApp()">Send Order on WhatsApp</button>
+</div></div>
+<script>
+const WA_PHONE = "918141963532";
+const CART_KEY = "kaynetic_cart_v2";
+const PRODUCTS = [
+{id:"blue-sage",name:"Blue Sage",tag:"Fresh & Elegant Fragrance",price:599,image:"Kaynetic Blue Sage Perfume Still Life.png"},
+{id:"arabian-oud",name:"Arabian Oud",tag:"Rich & Royal Fragrance",price:650,image:""},
+{id:"black-musk",name:"Black Musk",tag:"Bold & Powerful Fragrance",price:699,image:""},
+{id:"parisiyan-bloom",name:"Parisiyan Bloom",tag:"Beautiful Floral Fragrance",price:550,image:""},
+{id:"sweet-soul",name:"Sweet Soul",tag:"Sweet & Charming Fragrance",price:599,image:""}
+];
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch(e){return[]}}
+function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));renderCartBadge()}
+function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const c=getCart();const f=c.find(x=>x.id===id);if(f)f.qty++;else c.push({id:p.id,name:p.name,price:p.price,qty:1});saveCart(c);openCart()}
+function changeQty(id,d){const c=getCart().map(x=>x.id===id?{...x,qty:x.qty+d}:x).filter(x=>x.qty>0);saveCart(c);renderCartItems()}
+function renderCartBadge(){const b=document.getElementById("cartBtn");if(b)b.textContent=`Cart (${getCart().reduce((s,x)=>s+x.qty,0)})`}
+function renderCartItems(){const c=getCart(),box=document.getElementById("cartItems");if(!c.length){box.innerHTML='<p style="color:#aaa">Cart khali chhe. Koi perfume add karo.</p>';document.getElementById("cartTotal").textContent="Total: ₹0";return}let total=0;box.innerHTML=c.map(x=>{let sub=x.price*x.qty;total+=sub;return `<div class="cart-row"><div><b>${x.name}</b><br><small>₹${x.price} × ${x.qty} = ₹${sub}</small></div><div><button class="qty-btn" onclick="changeQty('${x.id}',-1)">−</button> <b>${x.qty}</b> <button class="qty-btn" onclick="changeQty('${x.id}',1)">+</button></div></div>`}).join("");document.getElementById("cartTotal").textContent=`Total: ₹${total}`}
+function openCart(){renderCartItems();document.getElementById("cartModal").style.display="flex"}
+function closeCart(){document.getElementById("cartModal").style.display="none"}
+function sendCartWhatsApp(){const c=getCart();if(!c.length){alert("Pehla cart ma perfume add karo.");return}const name=document.getElementById("custName").value.trim(),phone=document.getElementById("custPhone").value.trim(),addr=document.getElementById("custAddr").value.trim();if(!name||!phone||!addr){alert("Name, mobile number ane address lakho.");return}let total=0;const lines=c.map((x,i)=>{const sub=x.price*x.qty;total+=sub;return `${i+1}. ${x.name} × ${x.qty} = ₹${sub}`});const msg=`KAYNETIC PERFUME - New Order\n\n${lines.join("\n")}\n\nTotal: ₹${total}\nName: ${name}\nCustomer Mobile: ${phone}\nAddress: ${addr}\n\nPlease confirm my order.`;window.open("https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg),"_blank")}
+document.getElementById("productGrid").innerHTML=PRODUCTS.map(p=>`<article class="product"><a class="product-link" href="Product.html?p=${p.id}"><div class="bottle">${p.image?`<img src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='${p.name} photo'">`:p.name+" photo"}</div><h3>${p.name}</h3><p>${p.tag}</p><div class="price">₹${p.price}</div></a><div class="actions"><a class="btn gold" href="Product.html?p=${p.id}">View Details</a><button class="btn green" onclick="addToCart('${p.id}')">Add to Cart</button></div></article>`).join("");
+renderCartBadge();
+</script>
+</body></html>
