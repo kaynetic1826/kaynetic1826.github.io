@@ -25,7 +25,7 @@ section{padding:48px 18px;text-align:center;scroll-margin-top:65px}.section-titl
 .actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:auto}.actions .btn{font-size:12px;padding:11px 12px}
 .about{background:#151515;color:#ddd;line-height:1.9}.about p{max-width:650px;margin:0 auto 10px}
 footer{padding:28px 15px;text-align:center;background:#050505;border-top:1px solid #b89552;color:var(--gold);line-height:1.8}
-#cartBtn{position:fixed;right:15px;bottom:15px;z-index:20;background:var(--gold);color:#111;border:0;padding:13px 17px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 5px 20px #0009}
+#cartBtn{display:block!important;visibility:visible!important;opacity:1!important;position:fixed;right:15px;bottom:15px;z-index:9999;background:var(--gold);color:#111;border:0;padding:13px 17px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 5px 20px #0009}
 #cartModal{display:none;position:fixed;inset:0;z-index:30;background:#000b;align-items:flex-end;justify-content:center}
 #cartBox{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#14171f;color:#f5f5f7;border:1px solid #4a402b;border-radius:16px 16px 0 0;padding:18px}
 .cart-head{display:flex;justify-content:space-between;align-items:center}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303442}
@@ -38,7 +38,7 @@ footer{padding:28px 15px;text-align:center;background:#050505;border-top:1px sol
 </head>
 <body>
 <header><h1>KAYNETIC</h1><p>Tha scent of velocity</p></header>
-<nav><a href="#home">Home</a><a href="#products">Perfumes</a><a href="#about">About</a></nav>
+<nav><a href="#home">Home</a><a href="#products">Perfumes</a><a href="#about">About</a><a href="#" id="navCart" onclick="openCart();return false;">Cart (0)</a></nav>
 <main>
 <div class="hero" id="home">
 <img class="hero-banner" src="KAYNETIC Parfum_ The Scent of Velocity-1.png" alt="KAYNETIC PERFUME banner" onerror="this.style.display='none'">
@@ -73,7 +73,7 @@ function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}cat
 function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));renderCartBadge()}
 function addToCart(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;const c=getCart();const f=c.find(x=>x.id===id);if(f)f.qty++;else c.push({id:p.id,name:p.name,price:p.price,qty:1});saveCart(c);openCart()}
 function changeQty(id,d){const c=getCart().map(x=>x.id===id?{...x,qty:x.qty+d}:x).filter(x=>x.qty>0);saveCart(c);renderCartItems()}
-function renderCartBadge(){const b=document.getElementById("cartBtn");if(b)b.textContent=`Cart (${getCart().reduce((s,x)=>s+x.qty,0)})`}
+function renderCartBadge(){const n=getCart().reduce((s,x)=>s+x.qty,0);const b=document.getElementById("cartBtn");if(b)b.textContent=`Cart (${n})`;const nav=document.getElementById("navCart");if(nav)nav.textContent=`Cart (${n})`;}
 function renderCartItems(){const c=getCart(),box=document.getElementById("cartItems");if(!c.length){box.innerHTML='<p style="color:#aaa">Cart khali chhe. Koi perfume add karo.</p>';document.getElementById("cartTotal").textContent="Total: ₹0";return}let total=0;box.innerHTML=c.map(x=>{let sub=x.price*x.qty;total+=sub;return `<div class="cart-row"><div><b>${x.name}</b><br><small>₹${x.price} × ${x.qty} = ₹${sub}</small></div><div><button class="qty-btn" onclick="changeQty('${x.id}',-1)">−</button> <b>${x.qty}</b> <button class="qty-btn" onclick="changeQty('${x.id}',1)">+</button></div></div>`}).join("");document.getElementById("cartTotal").textContent=`Total: ₹${total}`}
 function openCart(){renderCartItems();document.getElementById("cartModal").style.display="flex"}
 function closeCart(){document.getElementById("cartModal").style.display="none"}
