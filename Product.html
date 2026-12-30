@@ -1,316 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaynetic Parfum - Product Details</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 0; background: #0f1115; color: #f5f5f7; }
-    .wrap { max-width: 920px; margin: auto; padding: 20px; }
-    .back { display: inline-block; color: #d4af37; text-decoration: none; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    @media (min-width: 720px) { .grid { grid-template-columns: 1fr 1fr; } }
-    .main-img { width: 100%; border-radius: 12px; background: #1a1d24; object-fit: cover; aspect-ratio: 1/1; display: block; }
-    .no-img {
-      width: 100%; aspect-ratio: 1/1; border-radius: 12px;
-      background: linear-gradient(145deg, #1b1f29, #101217);
-      border: 1px solid #2b303c; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 20px; box-sizing: border-box; color: #d4af37; font-weight: 600;
-    }
-    .thumbs { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-    .thumbs img { width: 68px; height: 68px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
-    .thumbs img.active { border-color: #d4af37; }
-    .price { font-size: 24px; font-weight: 700; color: #d4af37; margin: 8px 0 16px; }
-    .wa-btn { display: inline-block; background: #25D366; color: #000; font-weight: 700; padding: 12px 20px; border-radius: 8px; text-decoration: none; }
-    .card { margin-top: 18px; padding: 14px; background: #171a21; border-radius: 10px; line-height: 1.65; }
-    .card ul { margin: 8px 0 0; padding-left: 18px; color: #d5dae3; }
-    .badge { display: inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #222733; color: #d4af37; margin-bottom: 10px; }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <a class="back" href="index.html#products">&larr; Back to Collection</a>
-    <div class="grid">
-      <div>
-        <div id="mediaBox"></div>
-        <div id="thumbs" class="thumbs"></div>
-      </div>
-      <div>
-        <span id="badge" class="badge"></span>
-        <h1 id="title" style="margin:0;"></h1>
-        <p id="tagline" style="color:#b8beca;"></p>
-        <div id="price" class="price"></div>
-        <a id="waBtn" class="wa-btn" target="_blank" rel="noopener">Order on WhatsApp</a>
-<button id="addCartBtn" type="button" class="add-cart-btn">Add to Cart</button>
-        
-        <div class="card">
-          <strong>Fragrance Overview</strong>
-          <p id="about" style="margin:6px 0 0; color:#d5dae3;"></p>
-        </div>
-
-        <div class="card">
-          <strong>Notes &amp; Details</strong>
-          <ul id="details"></ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const WA_PHONE = "918141963532";
-    const PRODUCTS = {
-      "blue-sage": {
-        badge: "Fresh & Aromatic",
-        name: "Blue Sage",
-        tagline: "Fresh & Elegant Fragrance",
-        price: "Rs599",
-        about: "Clean, crisp ane modern daily fragrance je office, college ane daytime outing mate best chhe. Starting ma fresh citrus-herbal feel aape chhe ane pachhi smooth woody base par settle thay chhe.",
-        notes: [
-          "Top Notes: Fresh Sage, Bergamot / Citrus",
-          "Heart Notes: Aromatic Herbs, Clean Breeze",
-          "Base Notes: Soft Cedar, Light Amber",
-          "Best For: Daily wear, summer, office & gifting"
-        ],
-        images: [
-  "KAYNETIC Blue Sage Luxury Perfume Banner.png",
-  "KAYNETIC Blue Sage Perfume Still Life (1).png",
-  "Blue Sage Fragrance Notes Poster.png",
-  "KAYNETIC Blue Sage Perfume Story.png"
-]
-      },
-      "arabian-oud": {
-        badge: "Woody & Royal",
-        name: "Arabian Oud",
-        tagline: "Rich & Royal Fragrance",
-        price: "Rs650",
-        about: "Deep, warm ane luxurious oud blend je evening events, weddings ane festive wear mate khas banavelu chhe. Long-lasting trail sathe royal signature chhap chhode chhe.",
-        notes: [
-          "Top Notes: Spiced Saffron, Warm Resin",
-          "Heart Notes: Aged Oud Wood, Rose Accord",
-          "Base Notes: Amber, Sandalwood, Musk",
-          "Best For: Night wear, parties, weddings & winter"
-        ],
-        images: []
-      },
-      "black-musk": {
-        badge: "Bold & Intense",
-        name: "Black Musk",
-        tagline: "Bold & Powerful Fragrance",
-        price: "Rs699",
-        about: "Confident ane strong character valu scent je dark musk ane subtle spices no balance aape chhe. Je loko ne heavy, memorable projection game chhe tena mate ideal.",
-        notes: [
-          "Top Notes: Black Pepper, Dark Citrus",
-          "Heart Notes: Smoldering Spices, Dry Woods",
-          "Base Notes: Black Musk, Patchouli, Leather hint",
-          "Best For: Evening dates, formal nights & confident wear"
-          
-        ],
-        images: []
-      },
-      "parisiyan-bloom": {
-        badge: "Floral & Chic",
-        name: "Parisiyan Bloom",
-        tagline: "Beautiful Floral Fragrance",
-        price: "Rs550",
-        about: "Soft, graceful ane feminine floral composition je fresh petals ane velvety warmth sathe balance thay chhe. Rozinda ke special brunch—banne mate elegant lage chhe.",
-        notes: [
-          "Top Notes: Pear / Dewy Petals",
-          "Heart Notes: Jasmine, Soft Rose, Peony",
-          "Base Notes: White Musk, Creamy Woods",
-          "Best For: Daytime, gifting, brunch & festive wear"
-        ],
-        images: []
-      },
-      "sweet-soul": {
-        badge: "Warm & Gourmand",
-        name: "Sweet Soul",
-        tagline: "Sweet & Charming Fragrance",
-        price: "Rs599",
-        about: "Cozy, inviting ane comforting sweet scent je over-sharp lagya vagar smooth warmth aape chhe. Casual hangouts ane relaxed evenings mate favorite bani shake chhe.",
-        notes: [
-          "Top Notes: Soft Berry / Sugar Accord",
-          "Heart Notes: Vanilla Bean, Tonka",
-          "Base Notes: Warm Caramelized Amber, Musk",
-          "Best For: Casual wear, cool weather & cozy evenings"
-        ],
-        images: []
-      }
-    };
-
-    const params = new URLSearchParams(location.search);
-    const key = PRODUCTS[params.get("p")] ? params.get("p") : "blue-sage";
-    const item = PRODUCTS[key];
-
-    document.title = item.name + " - Kaynetic Parfum";
-    document.getElementById("badge").textContent = item.badge;
-    document.getElementById("title").textContent = item.name;
-    document.getElementById("tagline").textContent = item.tagline;
-    document.getElementById("price").innerHTML = item.price;
-    document.getElementById("about").textContent = item.about;
-    document.getElementById("waBtn").href =
-      "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent("I want " + item.name + " (" + item.price + ")");
-
-    const detailsEl = document.getElementById("details");
-    item.notes.forEach(line => {
-      const li = document.createElement("li");
-      li.textContent = line;
-      detailsEl.appendChild(li);
-    });
-
-    const mediaBox = document.getElementById("mediaBox");
-    const thumbs = document.getElementById("thumbs");
-
-    if (item.images && item.images.length > 0) {
-      const mainImg = document.createElement("img");
-      mainImg.className = "main-img";
-      mainImg.src = encodeURI(item.images[0]);
-      mainImg.alt = item.name;
-      mediaBox.appendChild(mainImg);
-
-      item.images.forEach((src, i) => {
-        const encoded = encodeURI(src);
-        const t = document.createElement("img");
-        t.src = encoded;
-        t.alt = item.name + " view " + (i + 1);
-        if (i === 0) t.classList.add("active");
-        t.onerror = () => { t.style.display = "none"; };
-        t.onclick = () => {
-          mainImg.src = encoded;
-          thumbs.querySelectorAll("img").forEach(el => el.classList.remove("active"));
-          t.classList.add("active");
-        };
-        thumbs.appendChild(t);
-      });
-
-      mainImg.onerror = () => {
-        mediaBox.innerHTML = `<div class="no-img">${item.name}<br><small style="color:#b8beca;font-weight:400;margin-top:6px;">Photo uploading soon</small></div>`;
-      };
-    } else {
-      mediaBox.innerHTML = `<div class="no-img">${item.name}<br><small style="color:#b8beca;font-weight:400;margin-top:6px;">Photo uploading soon</small></div>`;
-    }
-  </script>
-  <style>
-  #cartBtn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#d4af37;color:#000;border:0;padding:12px 16px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-  #cartModal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.7);align-items:flex-end;justify-content:center}
-  #cartBox{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#14171f;color:#f5f5f7;border-radius:16px 16px 0 0;padding:18px;box-sizing:border-box;border:1px solid #2c3240}
-  .cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #242936}
-  .qty-btn{background:#232836;color:#fff;border:0;width:26px;height:26px;border-radius:6px;cursor:pointer;font-weight:700}
-  .cart-inp{width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #303747;background:#0d1016;color:#fff}
-  .wa-send{width:100%;margin-top:12px;background:#25D366;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
-  .add-cart-btn{margin-top:8px;background:#d4af37;color:#000;border:0;padding:9px 12px;border-radius:8px;font-weight:700;cursor:pointer}
-</style>
-
-<button id="cartBtn" type="button" onclick="openCart()">Cart (0)</button>
-
-<div id="cartModal" onclick="if(event.target===this)closeCart()">
-  <div id="cartBox">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="margin:0;">Your Cart</h3>
-      <button type="button" onclick="closeCart()" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer;">✕</button>
-    </div>
-    <div id="cartItems" style="margin-top:10px;"></div>
-    <div id="cartTotal" style="font-size:18px;font-weight:800;color:#d4af37;margin-top:12px;">Total: ₹0</div>
-
-    <input id="custName" class="cart-inp" type="text" placeholder="Full Name" />
-    <input id="custPhone" class="cart-inp" type="tel" placeholder="Mobile Number" />
-    <textarea id="custAddr" class="cart-inp" rows="3" placeholder="House/Flat, Street, Area, City, Pincode"></textarea>
-
-    <button type="button" class="wa-send" onclick="sendCartWhatsApp()">Send Order on WhatsApp</button>
-  </div>
-</div>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAYNETIC PERFUME | Product Details</title>
+<style>
+:root{--gold:#d4af67;--bg:#090909}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Georgia,serif}
+.wrap{max-width:1050px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.back{color:var(--gold);text-decoration:none}.cart-link{background:var(--gold);color:#111;padding:10px 14px;border-radius:20px;text-decoration:none;font:bold 13px Arial}
+.grid{display:grid;grid-template-columns:1fr;gap:25px}.main-img,.no-img{width:100%;aspect-ratio:1/1;max-height:540px;border-radius:12px;background:#171717;object-fit:contain;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);border:1px solid #594726}
+.thumbs{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.thumbs img{width:70px;height:70px;object-fit:cover;border:2px solid transparent;border-radius:7px;cursor:pointer}.thumbs img.active{border-color:var(--gold)}
+.badge{display:inline-block;background:#242016;color:var(--gold);padding:5px 11px;border-radius:20px;font:12px Arial}.title{color:var(--gold);font-size:clamp(28px,5vw,40px);margin:12px 0 5px}.tagline{color:#c8c1b3}.price{font:bold 27px Arial;color:var(--gold);margin:18px 0}
+.btn{border:0;border-radius:8px;padding:13px 17px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}.gold{background:var(--gold);color:#111}.green{background:#25d366;color:#071b0d}.card{margin-top:17px;padding:16px;background:#171717;border:1px solid #493c25;border-radius:10px;line-height:1.7}.card ul{padding-left:20px;color:#ddd;margin-bottom:0}
+#cartBtn{position:fixed;right:15px;bottom:15px;z-index:20;background:var(--gold);color:#111;border:0;padding:13px 17px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 5px 20px #0009}
+#cartModal{display:none;position:fixed;inset:0;z-index:30;background:#000b;align-items:flex-end;justify-content:center}#cartBox{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:#14171f;color:#fff;border:1px solid #4a402b;border-radius:16px 16px 0 0;padding:18px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303442}.qty-btn{background:#303442;color:white;border:0;width:30px;height:30px;border-radius:6px;font-weight:bold}.cart-inp{width:100%;margin-top:9px;padding:12px;border-radius:8px;border:1px solid #444;background:#0d1016;color:#fff}.wa-send{width:100%;margin-top:13px;background:#25d366;color:#071b0d;border:0;padding:13px;border-radius:9px;font-weight:800}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr;align-items:start}.info{padding:10px 0}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><a class="back" href="index.html#products">← Back to Collection</a><a class="cart-link" href="#" onclick="openCart();return false">Cart (<span id="cartCount">0</span>)</a></div>
+<div class="grid"><div><div id="mediaBox"></div><div id="thumbs" class="thumbs"></div></div>
+<div class="info"><span id="badge" class="badge"></span><h1 id="title" class="title"></h1><p id="tagline" class="tagline"></p><div id="price" class="price"></div>
+<button id="addCartBtn" class="btn gold">Add to Cart</button>
+<a id="waBtn" class="btn green" target="_blank" rel="noopener">Order on WhatsApp</a>
+<div class="card"><strong>Fragrance Overview</strong><p id="about" style="color:#ddd;margin-bottom:0"></p></div>
+<div class="card"><strong>Notes & Details</strong><ul id="details"></ul></div></div></div></div>
+<button id="cartBtn" onclick="openCart()">Cart (0)</button>
+<div id="cartModal" onclick="if(event.target===this)closeCart()"><div id="cartBox">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;color:#d4af67">Your Cart</h2><button onclick="closeCart()" style="background:none;border:0;color:#fff;font-size:24px">×</button></div>
+<div id="cartItems"></div><div id="cartTotal" style="font-size:19px;color:#d4af67;font-weight:bold;margin-top:14px">Total: ₹0</div>
+<input id="custName" class="cart-inp" placeholder="Full Name"><input id="custPhone" class="cart-inp" type="tel" placeholder="Mobile Number"><textarea id="custAddr" class="cart-inp" rows="3" placeholder="House/Flat, Street, Area, City, Pincode"></textarea>
+<button class="wa-send" onclick="sendCartWhatsApp()">Send Order on WhatsApp</button>
+</div></div>
 <script>
-  const CART_WA = "9181419635327";
-  const CART_KEY = "kaynetic_cart_v1";
-
-  function getCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch{ return []; } }
-  function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); renderCartBadge(); }
-
-  function addToCart(id, name, price){
-    const cart = getCart();
-    const found = cart.find(x => x.id === id);
-    if(found) found.qty += 1;
-    else cart.push({ id, name, price: Number(price), qty: 1 });
-    saveCart(cart);
-    openCart();
-  }
-
-  function changeQty(id, delta){
-    let cart = getCart().map(x => x.id === id ? {...x, qty: x.qty + delta} : x).filter(x => x.qty > 0);
-    saveCart(cart);
-    renderCartItems();
-  }
-
-  function renderCartBadge(){
-    const totalQty = getCart().reduce((s, x) => s + x.qty, 0);
-    const btn = document.getElementById("cartBtn");
-    if(btn) btn.textContent = `Cart (${totalQty})`;
-  }
-
-  function renderCartItems(){
-    const cart = getCart();
-    const box = document.getElementById("cartItems");
-    if(!cart.length){
-      box.innerHTML = "<p style='color:#9aa3b2;'>Cart khali chhe. Koi perfume add karo.</p>";
-      document.getElementById("cartTotal").textContent = "Total: ₹0";
-      return;
-    }
-    let total = 0;
-    box.innerHTML = cart.map(x => {
-      const sub = x.price * x.qty;
-      total += sub;
-      return `
-        <div class="cart-row">
-          <div>
-            <strong>${x.name}</strong><br>
-            <small style="color:#b8beca;">₹${x.price} × ${x.qty} = ₹${sub}</small>
-          </div>
-          <div>
-            <button class="qty-btn" onclick="changeQty('${x.id}', -1)">-</button>
-            <span style="margin:0 8px;">${x.qty}</span>
-            <button class="qty-btn" onclick="changeQty('${x.id}', 1)">+</button>
-          </div>
-        </div>`;
-    }).join("");
-    document.getElementById("cartTotal").textContent = `Total: ₹${total}`;
-  }
-
-  function openCart(){ renderCartItems(); document.getElementById("cartModal").style.display = "flex"; }
-  function closeCart(){ document.getElementById("cartModal").style.display = "none"; }
-
-  function sendCartWhatsApp(){
-    const cart = getCart();
-    if(!cart.length){ alert("Pela cart ma item add karo."); return; }
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const addr = document.getElementById("custAddr").value.trim();
-    if(!name || !addr){ alert("Naam ane address lakho."); return; }
-
-    let total = 0;
-    const lines = cart.map((x, i) => {
-      const sub = x.price * x.qty;
-      total += sub;
-      return `${i+1}. ${x.name} x${x.qty} - ₹${sub}`;
-    });
-
-    const msg =
-`New Order - Kaynetic Parfum
-Items:
-${lines.join("\n")}
-
-Total: ₹${total}
-Name: ${name}
-Phone: ${phone || "-"}
-Address: ${addr}`;
-
-    window.open(`https://wa.me/${CART_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  }
-  
-const addCartBtn = document.getElementById("addCartBtn");
-addCartBtn.textContent = `Add ${item.name} to Cart`;
-addCartBtn.onclick = () => {
-  const numPrice = Number(String(item.price).replace(/[^0-9]/g, "")) || 0;
-  addToCart(key, item.name, numPrice);
+const WA_PHONE="918141963532", CART_KEY="kaynetic_cart_v2";
+const PRODUCTS={
+"blue-sage":{name:"Blue Sage",badge:"Fresh & Aromatic",tagline:"Fresh & Elegant Fragrance",price:599,about:"A fresh and elegant fragrance for everyday wear. A clean, modern choice for college, office and daytime outings.",notes:["Fragrance: Fresh & elegant character","Best for: Daily wear, office and daytime outings","Size: 50 ml"],images:["Kaynetic Blue Sage Perfume Still Life.png","KAYNETIC Blue Sage Luxury Perfume Banner.png","KAYNETIC Blue Sage Perfume Still Life (1).png","Blue Sage Fragrance Notes Poster.png","KAYNETIC Blue Sage Perfume Story.png"]},
+"arabian-oud":{name:"Arabian Oud",badge:"Rich & Royal",tagline:"Rich & Royal Fragrance",price:650,about:"A rich, royal-feeling fragrance suited to special occasions and evening wear.",notes:["Fragrance: Rich & royal character","Best for: Evening wear, celebrations and gifting","Size: 50 ml"],images:[]},
+"black-musk":{name:"Black Musk",badge:"Bold & Powerful",tagline:"Bold & Powerful Fragrance",price:699,about:"A bold fragrance with a confident character, made for those who prefer a strong signature style.",notes:["Fragrance: Bold & powerful character","Best for: Evening wear and special occasions","Size: 50 ml"],images:[]},
+"parisiyan-bloom":{name:"Parisiyan Bloom",badge:"Floral & Elegant",tagline:"Beautiful Floral Fragrance",price:550,about:"A graceful floral-style fragrance for everyday moments and special occasions.",notes:["Fragrance: Beautiful floral character","Best for: Daytime, celebrations and gifting","Size: 50 ml"],images:[]},
+"sweet-soul":{name:"Sweet Soul",badge:"Sweet & Charming",tagline:"Sweet & Charming Fragrance",price:599,about:"A sweet and charming fragrance for relaxed moments and everyday use.",notes:["Fragrance: Sweet & charming character","Best for: Casual wear and gifting","Size: 50 ml"],images:[]}
 };
-</body>
-</html>
+const params=new URLSearchParams(location.search),key=PRODUCTS[params.get("p")]?params.get("p"):"blue-sage",item=PRODUCTS[key];
+document.title=item.name+" | KAYNETIC PERFUME";
+document.getElementById("badge").textContent=item.badge;document.getElementById("title").textContent=item.name;document.getElementById("tagline").textContent=item.tagline;document.getElementById("price").textContent="₹"+item.price;document.getElementById("about").textContent=item.about;
+document.getElementById("waBtn").href="https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent("Hello KAYNETIC PERFUME, I would like to order "+item.name+" for ₹"+item.price+".");
+document.getElementById("details").innerHTML=item.notes.map(n=>"<li>"+n+"</li>").join("");
+const media=document.getElementById("mediaBox"),thumbs=document.getElementById("thumbs");
+function showPlaceholder(){media.innerHTML='<div class="no-img">'+item.name+'<br><small style="color:#aaa">Product photo will appear here</small></div>'}
+if(item.images.length){const main=document.createElement("img");main.className="main-img";main.alt=item.name;media.appendChild(main);let loaded=0;item.images.forEach((src,i)=>{const t=document.createElement("img");t.src=src;t.alt=item.name+" photo "+(i+1);t.onerror=()=>t.remove();t.onload=()=>{loaded++;if(i===0)main.src=src};t.onclick=()=>{main.src=src;thumbs.querySelectorAll("img").forEach(x=>x.classList.remove("active"));t.classList.add("active")};if(i===0)t.classList.add("active");thumbs.appendChild(t)});main.onerror=showPlaceholder}else showPlaceholder();
+function getCart(){try{return JSON.parse(localStorage.getItem(CART_KEY))||[]}catch(e){return[]}}
+function saveCart(c){localStorage.setItem(CART_KEY,JSON.stringify(c));renderBadge()}
+function addToCart(){let c=getCart(),f=c.find(x=>x.id===key);if(f)f.qty++;else c.push({id:key,name:item.name,price:item.price,qty:1});saveCart(c);openCart()}
+function changeQty(id,d){saveCart(getCart().map(x=>x.id===id?{...x,qty:x.qty+d}:x).filter(x=>x.qty>0));renderItems()}
+function renderBadge(){const n=getCart().reduce((s,x)=>s+x.qty,0);document.getElementById("cartBtn").textContent="Cart ("+n+")";document.getElementById("cartCount").textContent=n}
+function renderItems(){const c=getCart(),box=document.getElementById("cartItems");if(!c.length){box.innerHTML='<p style="color:#aaa">Cart khali chhe. Perfume add karo.</p>';document.getElementById("cartTotal").textContent="Total: ₹0";return}let total=0;box.innerHTML=c.map(x=>{const sub=x.price*x.qty;total+=sub;return `<div class="cart-row"><div><b>${x.name}</b><br><small>₹${x.price} × ${x.qty} = ₹${sub}</small></div><div><button class="qty-btn" onclick="changeQty('${x.id}',-1)">−</button> ${x.qty} <button class="qty-btn" onclick="changeQty('${x.id}',1)">+</button></div></div>`}).join("");document.getElementById("cartTotal").textContent="Total: ₹"+total}
+function openCart(){renderItems();document.getElementById("cartModal").style.display="flex"}function closeCart(){document.getElementById("cartModal").style.display="none"}
+function sendCartWhatsApp(){const c=getCart();if(!c.length){alert("Pehla cart ma perfume add karo.");return}const name=document.getElementById("custName").value.trim(),phone=document.getElementById("custPhone").value.trim(),addr=document.getElementById("custAddr").value.trim();if(!name||!phone||!addr){alert("Name, mobile number ane address lakho.");return}let total=0;const lines=c.map((x,i)=>{const sub=x.price*x.qty;total+=sub;return `${i+1}. ${x.name} × ${x.qty} = ₹${sub}`});const msg=`KAYNETIC PERFUME - New Order\n\n${lines.join("\n")}\n\nTotal: ₹${total}\nName: ${name}\nCustomer Mobile: ${phone}\nAddress: ${addr}\n\nPlease confirm my order.`;window.open("https://wa.me/"+WA_PHONE+"?text="+encodeURIComponent(msg),"_blank")}
+document.getElementById("addCartBtn").onclick=addToCart;renderBadge();
+</script></body></html>
